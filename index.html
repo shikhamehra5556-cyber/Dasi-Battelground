@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dasi Battleground</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101820;
+  color: white;
+  overflow-x: hidden;
+}
+
+header {
+  text-align: center;
+  padding: 12px;
+  background: #172b36;
+}
+
+h1 {
+  color: #f5bd45;
+  margin: 5px;
+  font-size: clamp(22px, 4vw, 38px);
+}
+
+.subtitle {
+  color: #cbd5dc;
+  font-size: 13px;
+}
+
+main {
+  width: 100%;
+  padding: 12px;
+  text-align: center;
+}
+
+#game {
+  width: min(100%, 1100px);
+  aspect-ratio: 16 / 9;
+  max-height: 72vh;
+  margin: 10px auto;
+  border: 2px solid #d7a83d;
+  border-radius: 12px;
+  background:
+    linear-gradient(#172d38aa, #101820dd),
+    url("https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=1400")
+    center / cover;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+}
+
+#game h2 {
+  font-size: clamp(22px, 5vw, 48px);
+  color: #ffd36a;
+  text-shadow: 2px 2px 5px black;
+}
+
+#game p {
+  text-shadow: 1px 1px 4px black;
+}
+
+select, button {
+  padding: 12px 18px;
+  margin: 7px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+select {
+  background: white;
+  color: #111;
+}
+
+button {
+  background: #e5ad35;
+  color: #111;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+#status {
+  color: #f5bd45;
+  margin-top: 10px;
+}
+
+@media (orientation: portrait) {
+  #rotate {
+    display: block;
+  }
+}
+
+#rotate {
+  display: none;
+  color: #ffd36a;
+  font-weight: bold;
+  padding: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>DASI BATTLEGROUND</h1>
+  <div class="subtitle">OPEN WORLD • LIFE SIMULATOR</div>
+</header>
+
+<main>
+
+  <div id="rotate">
+    Please rotate your phone horizontally ↻
+  </div>
+
+  <div id="game">
+    <h2>DASI BATTLEGROUND</h2>
+    <p>Your world. Your life. Your adventure.</p>
+    <p>Welcome to the beginning!</p>
+  </div>
+
+  <h3>Select Your City</h3>
+
+  <select id="city">
+    <option value="Chandigarh">Chandigarh</option>
+    <option value="Panchkula">Panchkula</option>
+    <option value="Bathinda">Bathinda</option>
+  </select>
+
+  <br>
+
+  <button onclick="startGame()">START GAME</button>
+
+  <p id="status">Game is ready to begin.</p>
+
+</main>
+
+<script>
+function startGame() {
+  const city = document.getElementById("city").value;
+
+  document.getElementById("game").innerHTML = `
+    <h2>${city}</h2>
+    <p>Welcome to your city!</p>
+    <p>3D world development is the next stage.</p>
+  `;
+
+  document.getElementById("status").textContent =
+    "Selected city: " + city;
+}
+</script>
+
+</body>
+</html>
