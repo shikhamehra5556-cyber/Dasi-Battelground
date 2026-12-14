@@ -157,19 +157,6 @@ button:active {
 </main>
 
 <script>
-function startGame() {
-  const city = document.getElementById("city").value;
-
-  document.getElementById("game").innerHTML = `
-    <h2>${city}</h2>
-    <p>Welcome to your city!</p>
-    <p>3D world development is the next stage.</p>
-  `;
-
-  document.getElementById("status").textContent =
-    "Selected city: " + city;
-}
-</script>
 
 <script type="module" src="game.js"></script>
 </body>
